@@ -1,0 +1,42 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    orgId: 1
+    url: http://prometheus:9090
+    isDefault: false
+    version: 1
+    editable: true
+
+  - name: PostgreSQL
+    type: postgres
+    access: proxy
+    orgId: 1
+    url: postgres:5432
+    database: iot_db
+    user: admin
+    secureJsonData:
+      password: "password"
+    jsonData:
+      sslmode: "disable"
+      postgresVersion: 1300
+      timescaledb: false
+
+  - name: ClickHouse
+    type: grafana-clickhouse-datasource
+    uid: ClickHouse
+    access: proxy
+    orgId: 1
+    url: http://clickhouse:8123
+    jsonData:
+      server: clickhouse
+      defaultDatabase: iot_metrics
+      port: 8123
+      protocol: http
+    secureJsonData:
+      username: default
+      password: ""
+    isDefault: true
+
